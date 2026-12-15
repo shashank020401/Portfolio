@@ -43,17 +43,17 @@ const socialLinks = [
   {
     label: "GitHub",
     icon: SiGithub,
-    href: "https://github.com/YOUR_USERNAME",
+    href: "https://github.com/shashank020401",
   },
   {
     label: "LinkedIn",
     icon: FaLinkedinIn,
-    href: "https://www.linkedin.com/in/YOUR_USERNAME/",
+    href: "https://www.linkedin.com/in/shashank-punna-0b8858312/",
   },
   {
     label: "Email",
     icon: Mail,
-    href: "mailto:YOUR_EMAIL",
+    href: "mailto:radhikashashi24@gmail.com",
   },
 ];
 
@@ -521,7 +521,10 @@ export default function Footer() {
                   +91 87905 28243
                 </p>
               </div>
-              <ArrowUpRight size={15} className="shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+              <ArrowUpRight
+                size={15}
+                className="shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+              />
             </motion.a>
 
             {/* Contact link */}

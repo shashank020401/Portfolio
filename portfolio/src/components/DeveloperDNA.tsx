@@ -523,7 +523,7 @@ const CODE = `const developer = {
   stack: ["React", "Node.js", "Express", "MongoDB"],
   languages: ["Java", "JavaScript"],
   databases: ["MongoDB", "PostgreSQL"],
-  ai: "Google Gemini API",
+  ai: "ChatGPT",
   projects: ["Aurevo", "Curato"],
   internship: "InAmigos Foundation",
   mindset: "Always learning"
@@ -766,7 +766,7 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 
 const stats = [
   { value: 2, suffix: "", label: "Projects built" },
-  { value: 4, suffix: "", label: "Certifications" },
+  { value: 6, suffix: "", label: "Certifications" },
   { value: 1, suffix: "", label: "Internship completed" },
   { value: 4, suffix: " yr", label: "B.Tech CSE" },
 ];
@@ -786,7 +786,7 @@ const marquee = [
   "Tailwind CSS",
   "JWT Auth",
   "REST APIs",
-  "Gemini API",
+  "Prisma",
 ];
 
 function TechMarquee() {
