@@ -8,6 +8,7 @@ import ProjectDetails from "./pages/ProjectDetails";
 import Experience from "./pages/Experience";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import Skills from "./pages/Skills";
 
 const App = () => {
   return (
@@ -19,6 +20,7 @@ const App = () => {
         <Route path="projects/:slug" element={<ProjectDetails />} />
         <Route path="experience" element={<Experience />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="skills" element={<Skills />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
