@@ -1,3 +1,4 @@
+import ResumeEditor from "./ResumeEditor";
 import {
   useEffect,
   useRef,
@@ -554,7 +555,7 @@ export default function CTA() {
   return (
     <section
       id="career-cta"
-      className="relative isolate w-full overflow-hidden py-20 sm:py-28"
+      className="relative isolate w-full overflow-hidden section-space"
     >
       {/* Drifting aurora */}
       {["left-[5%] top-[10%]", "right-[5%] bottom-[5%]"].map((position, i) => (
@@ -756,6 +757,7 @@ export default function CTA() {
                       </a>
                     </MagneticButton>
                   </div>
+                  {import.meta.env.DEV && <ResumeEditor />}
                 </div>
 
                 {/* ============ RIGHT: 3D SCULPTURE ============ */}

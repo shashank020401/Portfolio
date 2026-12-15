@@ -1,5 +1,11 @@
-const Projects = () => {
-  return <div>Projects</div>;
-};
+import ProjectsHero from "../components/Projects/ProjectsHero";
+import ProjectsGrid from "../components/Projects/ProjectsGrid";
 
-export default Projects;
+export default function Projects() {
+  return (
+    <div className="relative w-full overflow-hidden">
+      <ProjectsHero />
+      <ProjectsGrid />
+    </div>
+  );
+}

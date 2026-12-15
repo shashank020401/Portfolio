@@ -1155,7 +1155,7 @@ export default function ToolsAndPlatforms() {
   return (
     <section
       id="tools-and-platforms"
-      className="relative isolate w-full scroll-mt-28 overflow-hidden py-24 sm:py-32"
+      className="relative isolate w-full overflow-hidden section-space"
     >
       {/* Ambient background lighting */}
       <div

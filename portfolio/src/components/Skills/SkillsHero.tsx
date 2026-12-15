@@ -48,7 +48,7 @@ import {
   SiGit,
   SiExpress,
 } from "react-icons/si";
-import { OpenAI } from "@lobehub/icons";
+import OpenAI from "@lobehub/icons/es/OpenAI/components/Mono";
 
 import type { IconType } from "react-icons";
 

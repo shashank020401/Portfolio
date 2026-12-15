@@ -1,3 +1,5 @@
+import useProjects from "../hooks/useProjects";
+import { loadCertifications } from "../data/certifications";
 import {
   useEffect,
   useRef,
@@ -530,7 +532,7 @@ const CODE = `const developer = {
 };`;
 
 function highlight(line: string): ReactNode[] {
-  return line.split(/("[^"]*"?)/g).flatMap((seg, i) => {
+  return line.split(/("[^"]*"?)/g).flatMap<ReactNode>((seg, i) => {
     if (seg.startsWith('"')) {
       return [
         <span key={`s${i}`} className="text-primary">
@@ -764,13 +766,6 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   );
 }
 
-const stats = [
-  { value: 2, suffix: "", label: "Projects built" },
-  { value: 6, suffix: "", label: "Certifications" },
-  { value: 1, suffix: "", label: "Internship completed" },
-  { value: 4, suffix: " yr", label: "B.Tech CSE" },
-];
-
 // ============================================================
 // TECH MARQUEE
 // ============================================================
@@ -827,6 +822,24 @@ function TechMarquee() {
 // ============================================================
 
 export default function DeveloperDNA() {
+  const { projects } = useProjects();
+  const [certificationCount, setCertificationCount] = useState(
+    () => loadCertifications().length,
+  );
+
+  useEffect(() => {
+    const refresh = () => setCertificationCount(loadCertifications().length);
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
+  }, []);
+
+  const stats = [
+    { value: projects.length, suffix: "", label: "Projects built" },
+    { value: certificationCount, suffix: "", label: "Certifications" },
+    { value: 1, suffix: "", label: "Internship completed" },
+    { value: 4, suffix: " yr", label: "B.Tech CSE" },
+  ];
+
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -863,7 +876,7 @@ export default function DeveloperDNA() {
       ref={sectionRef}
       id="developer-dna"
       onPointerMove={onMove}
-      className="relative isolate w-full overflow-hidden py-24 sm:py-32"
+      className="relative isolate w-full overflow-hidden section-space"
     >
       {/* Scroll progress rail */}
       <motion.div

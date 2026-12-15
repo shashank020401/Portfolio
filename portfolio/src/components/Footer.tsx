@@ -307,8 +307,8 @@ export default function Footer() {
       <div
         className="
           mx-auto max-w-[1450px]
-          px-6 pb-28 pt-16
-          sm:px-10 sm:pt-20
+          px-6 pb-28 pt-(--section-space)
+          sm:px-10
           lg:px-16 lg:pb-8 xl:px-24
         "
       >

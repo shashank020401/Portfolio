@@ -608,8 +608,8 @@ export default function PersonalProfile() {
       id="personal-profile"
       className="
         relative isolate w-full
-        scroll-mt-28 overflow-hidden
-        py-24 sm:py-32
+        overflow-hidden
+        section-space
       "
     >
       {/* Ambient illumination */}

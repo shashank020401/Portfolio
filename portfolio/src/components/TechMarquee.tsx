@@ -37,14 +37,13 @@ import {
   SiGit,
   SiGithub,
   SiVercel,
-  SiGooglegemini,
   SiRender,
   SiHtml5,
   SiNeon,
 } from "react-icons/si";
 import { DiVisualstudio } from "react-icons/di";
 import { FaJava } from "react-icons/fa";
-import { OpenAI } from '@lobehub/icons';
+import OpenAI from '@lobehub/icons/es/OpenAI/components/Mono';
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
@@ -689,7 +688,7 @@ export default function TechMarquee() {
   return (
     <section
       id="technologies"
-      className="relative isolate w-full overflow-hidden border-y border-white/[0.06] py-20 sm:py-24"
+      className="relative isolate w-full overflow-hidden border-y border-white/[0.06] section-space"
     >
       {/* Ambient aurora */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">

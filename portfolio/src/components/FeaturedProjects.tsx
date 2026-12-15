@@ -677,7 +677,7 @@ export default function FeaturedProjects() {
       id="featured-projects"
       className="
         relative isolate w-full
-        overflow-hidden py-24 sm:py-32
+        overflow-hidden section-space
       "
     >
       {/* Ambient background */}

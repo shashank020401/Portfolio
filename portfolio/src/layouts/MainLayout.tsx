@@ -6,8 +6,8 @@ import {
   AnimatePresence,
   useMotionValue,
   useSpring,
-  useMotionTemplate,
   useScroll,
+  useInView,
   useReducedMotion,
 } from "motion/react";
 import Navbar from "../components/Navbar";
@@ -31,14 +31,14 @@ const InteractiveCursor = () => {
   const mouseY = useMotionValue(-100);
 
   const ringX = useSpring(mouseX, {
-    stiffness: 350,
-    damping: 28,
+    stiffness: 520,
+    damping: 32,
     mass: 0.5,
   });
 
   const ringY = useSpring(mouseY, {
-    stiffness: 350,
-    damping: 28,
+    stiffness: 520,
+    damping: 32,
     mass: 0.5,
   });
 
@@ -60,7 +60,16 @@ const InteractiveCursor = () => {
     if (!enabled || prefersReducedMotion) return;
 
     const move = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
+      if (event.pointerType === "touch" ||
+          (event.target instanceof Element &&
+            event.target.closest("input, textarea, select, iframe, [contenteditable=true]"))) {
+        hide();
+        return;
+      }
+      if (mouseX.get() === -100) {
+        ringX.jump(event.clientX);
+        ringY.jump(event.clientY);
+      }
 
       mouseX.set(event.clientX);
       mouseY.set(event.clientY);
@@ -104,12 +113,12 @@ const InteractiveCursor = () => {
 
       document.documentElement.removeEventListener("pointerleave", hide);
     };
-  }, [enabled, prefersReducedMotion, mouseX, mouseY]);
+  }, [enabled, prefersReducedMotion, mouseX, mouseY, ringX, ringY]);
 
   if (!enabled || prefersReducedMotion) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-100" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-[9999]" aria-hidden="true">
       {/* Cursor Outer Ring */}
 
       <motion.div
@@ -119,43 +128,23 @@ const InteractiveCursor = () => {
         }}
         className="absolute left-0 top-0"
       >
-        <motion.div
+        <motion.svg
+          viewBox="0 0 48 48"
+          className="size-12 -translate-x-1/2 -translate-y-1/2 text-primary"
           animate={{
             opacity: visible ? 1 : 0,
-            scale: pressed ? 0.75 : hovering ? 1.5 : 1,
+            scale: pressed ? 0.55 : hovering ? 1.16 : 0.78,
+            rotate: hovering ? 45 : 0,
           }}
-          transition={{
-            type: "spring",
-            stiffness: 300,
-            damping: 22,
-          }}
-          className="
-            size-8 -translate-x-1/2 -translate-y-1/2
-            rounded-full border border-primary/60
-            shadow-[0_0_15px_var(--color-glow)]
-          "
-        />
-      </motion.div>
-
-      {/* Cursor Center */}
-
-      <motion.div
-        style={{
-          x: mouseX,
-          y: mouseY,
-        }}
-        animate={{
-          opacity: visible ? 1 : 0,
-        }}
-        className="absolute left-0 top-0"
-      >
-        <div
-          className="
-            size-1 -translate-x-1/2 -translate-y-1/2
-            rounded-full bg-primary
-            shadow-[0_0_10px_var(--color-primary)]
-          "
-        />
+          transition={{ type: "spring", stiffness: 440, damping: 25 }}
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle cx="24" cy="24" r="19" strokeOpacity={hovering ? 0.85 : 0.4}
+            fill="currentColor" fillOpacity={hovering ? 0.09 : 0.025} />
+          <path d="M24 1v5 M24 42v5 M1 24h5 M42 24h5"
+            strokeWidth="1.6" strokeLinecap="round" />
+        </motion.svg>
       </motion.div>
     </div>
   );
@@ -381,14 +370,6 @@ const AtmosphericEnvironment = () => {
     mass: 0.8,
   });
 
-  const spotlight = useMotionTemplate`
-    radial-gradient(
-      450px circle at ${springX}px ${springY}px,
-      var(--color-glow),
-      transparent 75%
-    )
-  `;
-
   useEffect(() => {
     if (reducedMotion || !window.matchMedia("(pointer: fine)").matches) {
       return;
@@ -439,8 +420,8 @@ const AtmosphericEnvironment = () => {
 
       {!reducedMotion && (
         <motion.div
-          style={{ background: spotlight }}
-          className="absolute inset-0 opacity-10"
+          style={{ x: springX, y: springY, background: "radial-gradient(closest-side, var(--color-glow), transparent)" }}
+          className="absolute -left-[338px] -top-[338px] size-[676px] opacity-10"
         />
       )}
 
@@ -559,19 +540,17 @@ const ScrollProgress = () => {
 ========================================= */
 
 const MainLayout = () => {
+  const footerRef = useRef<HTMLDivElement>(null);
+  const footerVisible = useInView(footerRef);
   const { pathname } = useLocation();
 
   const outlet = useOutlet();
 
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant",
-    });
-  }, [pathname]);
+  const resetScroll = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  };
 
   return (
     <div
@@ -617,7 +596,7 @@ const MainLayout = () => {
 
       {/* Navbar */}
 
-      <Navbar />
+      {!footerVisible && <Navbar />}
 
       {/* Cinematic Route Transitions */}
 
@@ -625,11 +604,9 @@ const MainLayout = () => {
         id="main-content"
         tabIndex={-1}
         className="relative z-10 min-h-dvh"
-        style={{
-          perspective: "1600px",
-        }}
+
       >
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="wait" initial={false} onExitComplete={resetScroll}>
           <motion.div
             key={pathname}
             initial={
@@ -637,36 +614,24 @@ const MainLayout = () => {
                 ? false
                 : {
                     opacity: 0,
-                    y: 22,
-                    scale: 0.985,
-                    rotateX: 1.5,
-                    filter: "blur(6px)",
+                    y: 10,
                   }
             }
             animate={{
               opacity: 1,
               y: 0,
-              scale: 1,
-              rotateX: 0,
-              filter: "blur(0px)",
-              transitionEnd: {
-                transform: "none",
-                filter: "none",
-              },
+              transitionEnd: { transform: "none" },
             }}
             exit={
               prefersReducedMotion
                 ? { opacity: 1 }
                 : {
                     opacity: 0,
-                    y: -12,
-                    scale: 0.99,
-                    rotateX: -1,
-                    filter: "blur(4px)",
+                    transition: { duration: 0.12 },
                   }
             }
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.45,
+              duration: prefersReducedMotion ? 0 : 0.28,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="
@@ -678,7 +643,7 @@ const MainLayout = () => {
           </motion.div>
         </AnimatePresence>
       </main>
-      <div className="relative z-10">
+      <div ref={footerRef} className="relative z-10">
         <Footer />
       </div>
     </div>

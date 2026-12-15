@@ -338,7 +338,7 @@ function StackTile({
           top,
           width: 1,
           height: TILE_LIFT,
-          rotateX: 90,
+          transform: "rotateX(90deg)",
           transformOrigin: "top",
           background: `linear-gradient(to bottom, ${technology.color}${
             selected ? "dd" : "44"
@@ -1486,7 +1486,7 @@ export default function TechnicalSkills() {
   return (
     <section
       id="technical-skills"
-      className="relative isolate w-full scroll-mt-28 overflow-hidden py-24 sm:py-32"
+      className="relative isolate w-full overflow-hidden section-space"
     >
       {/* Ambient lighting */}
       <div
@@ -1557,7 +1557,7 @@ export default function TechnicalSkills() {
         </div>
 
         {/* 3D stack + detail panel */}
-        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 xl:gap-14">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 xl:gap-14">
           <LayerStack
             activeId={activeId}
             selectedTechs={selectedTechs}
@@ -1569,7 +1569,7 @@ export default function TechnicalSkills() {
             onToggleTour={() => setTour((v) => !v)}
           />
 
-          <div className="min-w-0">
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <AnimatePresence mode="wait" initial={false}>
               <CategoryPanel
                 key={activeCategory.id}
