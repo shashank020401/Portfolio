@@ -55,9 +55,9 @@ import {
   SiVite,
 } from "react-icons/si";
 
-import useProjects from "/Shashankdev/portfolio/src/hooks/useProjects";
+import useProjects from "../../hooks/useProjects";
 
-import type { Project } from "/Shashankdev/portfolio/src/data/projects";
+import type { Project } from "../../data/projects";
 
 // ============================================================
 // CONSTANTS
