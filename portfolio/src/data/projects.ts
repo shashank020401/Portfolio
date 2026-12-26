@@ -1,3 +1,7 @@
+// ============================================================
+// PROJECT TYPES
+// ============================================================
+
 export type ProjectCategory =
   | "Full Stack"
   | "Artificial Intelligence"
@@ -26,8 +30,16 @@ export interface Project {
   status: ProjectStatus;
 }
 
+// ============================================================
+// STORAGE CONFIGURATION
+// ============================================================
+
 export const PROJECT_STORAGE_KEY =
   "shashank-portfolio-projects-v1";
+
+// ============================================================
+// PROJECT CATEGORIES
+// ============================================================
 
 export const projectCategories: ProjectCategory[] = [
   "Full Stack",
@@ -37,7 +49,62 @@ export const projectCategories: ProjectCategory[] = [
   "Other",
 ];
 
+// ============================================================
+// INITIAL PROJECTS
+// ============================================================
+
 export const initialProjects: Project[] = [
+  // ==========================================================
+  // PROJECT 01 — TOKENWISE
+  // ==========================================================
+
+  {
+    id: "tokenwise",
+    slug: "tokenwise",
+    name: "TokenWise",
+    title: "LLM Cost Optimizer",
+    category: "Artificial Intelligence",
+
+    description:
+      "An AI-powered platform for estimating LLM costs, comparing models, and recommending cost-effective solutions.",
+
+    overview:
+      "TokenWise is a full-stack LLM cost optimization platform designed to help developers and businesses reduce AI expenses. It provides workload analysis, token usage estimation, multi-provider pricing comparisons, interactive cost dashboards, and AI-powered model recommendations to support informed decision-making.",
+
+    technologies: [
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "AI",
+    ],
+
+    features: [
+      "LLM token usage estimation",
+      "Multi-provider AI model comparison",
+      "AI-powered cost optimization",
+      "Interactive cost analysis dashboard",
+      "Intelligent model recommendations",
+      "Custom workload analysis",
+    ],
+
+    image: "/projects/tokenwise.png",
+
+    liveUrl:
+      "https://tokenwise-khaki.vercel.app/",
+
+    githubUrl: "",
+
+    year: "2026",
+
+    status: "Completed",
+  },
+
+  // ==========================================================
+  // PROJECT 02 — AUREVO
+  // ==========================================================
+
   {
     id: "aurevo",
     slug: "aurevo",
@@ -71,11 +138,20 @@ export const initialProjects: Project[] = [
     ],
 
     image: "/projects/aurevo.webp",
-    liveUrl: "https://aurevo-aibuild.vercel.app/",
+
+    liveUrl:
+      "https://aurevo-aibuild.vercel.app/",
+
     githubUrl: "",
+
     year: "2026",
+
     status: "Completed",
   },
+
+  // ==========================================================
+  // PROJECT 03 — CURATO
+  // ==========================================================
 
   {
     id: "curato",
@@ -108,15 +184,20 @@ export const initialProjects: Project[] = [
     ],
 
     image: "/projects/curato.webp",
-    liveUrl: "https://curato-theta.vercel.app/",
+
+    liveUrl:
+      "https://curato-theta.vercel.app/",
+
     githubUrl: "",
+
     year: "2026",
+
     status: "Completed",
   },
 ];
 
 // ============================================================
-// VALIDATION
+// URL VALIDATION
 // ============================================================
 
 export function isValidUrl(value: string): boolean {
@@ -134,6 +215,10 @@ export function isValidUrl(value: string): boolean {
   }
 }
 
+// ============================================================
+// SLUG GENERATOR
+// ============================================================
+
 export function createSlug(value: string): string {
   return value
     .toLowerCase()
@@ -141,6 +226,10 @@ export function createSlug(value: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
+
+// ============================================================
+// PROJECT VALIDATION
+// ============================================================
 
 function isProject(value: unknown): value is Project {
   if (!value || typeof value !== "object") {
@@ -166,65 +255,122 @@ function isProject(value: unknown): value is Project {
     stringFields.every(
       (field) => typeof project[field] === "string",
     ) &&
+
     project.id.length > 0 &&
+
     project.slug.length > 0 &&
+
     projectCategories.includes(project.category) &&
+
     ["Completed", "In Development"].includes(
       project.status,
     ) &&
+
     Array.isArray(project.technologies) &&
+
     project.technologies.every(
       (item) => typeof item === "string",
     ) &&
+
     Array.isArray(project.features) &&
+
     project.features.every(
       (item) => typeof item === "string",
     ) &&
+
     isValidUrl(project.liveUrl) &&
+
     isValidUrl(project.githubUrl)
   );
 }
 
 // ============================================================
-// STORAGE
+// LOAD PROJECTS
+// Automatically merge new default projects with saved projects
 // ============================================================
 
 export function loadProjects(): Project[] {
+  // Server-side safety
+
   if (typeof window === "undefined") {
     return initialProjects;
   }
 
   try {
+    // Retrieve saved projects
+
     const stored = localStorage.getItem(
       PROJECT_STORAGE_KEY,
     );
 
-    if (!stored) return initialProjects;
+    // Return defaults when no saved projects exist
+
+    if (!stored) {
+      return initialProjects;
+    }
+
+    // Parse stored project data
 
     const parsed: unknown = JSON.parse(stored);
 
+    // Validate stored projects
+
     if (
       Array.isArray(parsed) &&
+
       parsed.every(isProject) &&
+
       new Set(parsed.map((item) => item.id)).size ===
         parsed.length &&
+
       new Set(parsed.map((item) => item.slug)).size ===
         parsed.length
     ) {
-      return parsed;
+      // Find default projects missing from localStorage
+
+      const newProjects = initialProjects.filter(
+        (project) =>
+          !parsed.some(
+            (savedProject) =>
+              savedProject.id === project.id ||
+              savedProject.slug === project.slug,
+          ),
+      );
+
+      // Merge new default projects with saved projects
+      // Existing edits and manually added projects are preserved
+
+      return [
+        ...newProjects,
+        ...parsed,
+      ];
     }
+
+    // Fallback for invalid stored data
 
     return initialProjects;
   } catch {
+    // Fallback for storage or JSON parsing errors
+
     return initialProjects;
   }
 }
 
+// ============================================================
+// SAVE PROJECTS
+// ============================================================
+
 export function saveProjects(projects: Project[]) {
+  if (typeof window === "undefined") {
+    return;
+  }
+
   localStorage.setItem(
     PROJECT_STORAGE_KEY,
     JSON.stringify(projects),
   );
+
+  // Synchronize project components
 
   window.dispatchEvent(
     new Event("portfolio-projects-updated"),

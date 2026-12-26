@@ -1,4 +1,5 @@
 import ResumeEditor from "./ResumeEditor";
+import { getResumeUrl } from "../services/resumeService";
 import {
   useEffect,
   useRef,
@@ -748,7 +749,7 @@ export default function CTA() {
 
                     <MagneticButton>
                       <a
-                        href="/Shashank_Resume.pdf"
+                        href={getResumeUrl()}
                         download
                         className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-7 py-4 text-sm font-bold text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                       >

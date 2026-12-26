@@ -1,5 +1,6 @@
 import { useRef, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
+import { getResumeUrl } from "../services/resumeService";
 
 import {
   motion,
@@ -757,7 +758,7 @@ export default function Hero() {
 
             <MagneticButton>
               <a
-                href="/Shashank_Resume.pdf"
+                href={getResumeUrl()}
                 download
                 className="
                   group inline-flex items-center gap-3

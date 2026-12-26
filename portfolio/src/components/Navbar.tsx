@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { getResumeUrl } from "../services/resumeService";
 
 import {
   motion,
@@ -367,7 +368,7 @@ function DockItem({
 function ResumeButton() {
   return (
     <motion.a
-      href="/Shashank_Resume.pdf"
+      href={getResumeUrl()}
       target="_blank"
       rel="noopener noreferrer"
       initial={{ opacity: 0, x: 25 }}

@@ -9,6 +9,7 @@ import Internship from "./pages/Internship";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import Skills from "./pages/Skills";
+import ResumeAdmin from "./pages/ResumeAdmin";
 
 const App = () => {
   return (
@@ -23,6 +24,7 @@ const App = () => {
         <Route path="contact" element={<Contact />} />
         <Route path="skills" element={<Skills />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/admin/resume" element={<ResumeAdmin />} />
       </Route>
     </Routes>
   );
