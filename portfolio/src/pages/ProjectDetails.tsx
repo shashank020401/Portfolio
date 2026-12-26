@@ -14,7 +14,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  ExternalLink,
   Globe2,
   Layers3,
   Code2,
